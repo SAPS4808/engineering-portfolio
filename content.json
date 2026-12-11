@@ -17,6 +17,99 @@
   "skills": "Programming & analysis: Python, R (AI/ML), MySQL, JavaScript, MATLAB\nHardware & systems: Raspberry Pi, Arduino, microprocessors, LiDAR, infrared sensing, TCP/IP, RTOS\nAdditional training: Summer at Brown (Brown University), Communication Skills (Trinity College London)",
   "projects": [
     {
+      "id": "metal-bar-balancing-cart",
+      "title": "Metal Bar Balancing Cart",
+      "category": "ENG ME 360 · Motor speed control",
+      "status": "Prototype demonstrated",
+      "summary": "Our four-wheel cart carried a freestanding 12-inch aluminum bar from its start mark and back. I designed the CAD and worked out the motion profiles, and Likhit ran the SOLIDWORKS Motion study.",
+      "cover": "./balancing-cart/test-poster.jpg",
+      "role": "CAD and analytical sizing · Team prototype",
+      "duration": "November–December 2026",
+      "tools": "Parametric CAD · SOLIDWORKS Motion · Arduino Uno",
+      "sections": [
+        {
+          "title": "What sets the speed limit",
+          "body": "The 12-inch 80/20 bar rests on its 1-inch-square bottom face. A moment balance about its edge gives an ideal tipping threshold of 0.817 m/s² on a level platform, assuming the bar stays in place. Acceleration and braking transfer vertical load between the edges, so the faster profiles put the lighter edge close to unloading."
+        },
+        {
+          "title": "Design and construction",
+          "body": "I developed a four-wheel layout with a horizontal deck, printed wheel and motor-mount geometry, and O-ring tires. The early concept used a motor coupler. The later layout used a short belt and a shared axle to drive both rear wheels. The simulation removed the transmission and electronics to isolate the dynamics of the bar and wheels."
+        },
+        {
+          "title": "Simulation and wheel sizing",
+          "body": "Likhit’s SOLIDWORKS Motion study shows the 90 mm wheel case completing the 10 ft out-and-back in about 8.2 seconds at a 240 rpm wheel-speed limit. The plots track cart speed, acceleration, and the vertical reactions supporting the bar. I also evaluated a 125.7 mm wheel as a faster analytical option. Its ideal cycle came out to 7.80 seconds."
+        },
+        {
+          "title": "Controller and bench iterations",
+          "body": "The Arduino uses quadrature encoder feedback and proportional speed control with feedforward. The supplied sketch uses gentler braking on the return, a half-second pause at reversal, and a bounded low-speed correction for the final approach. Its 3.42-inch wheel setting, lower speed cap, and conservative acceleration limits produce a 17.65 s reference plan at 10 ft."
+        },
+        {
+          "title": "Prototype run",
+          "body": "In the filmed prototype run, the cart moved out, reversed, and returned near the start tape with the bar still upright. From first visible motion to final settling, the run took about 17–18 seconds on video. The Arduino reference plan for a 10 ft leg was 17.65 seconds out and back, including the reversal pause."
+        }
+      ],
+      "gallery": [
+        {
+          "url": "./balancing-cart/prototype-test.mp4",
+          "type": "video/mp4",
+          "width": 720,
+          "height": 1280,
+          "caption": "Prototype out-and-back test. The bar remains upright. Approximately 17–18 s of visible motion."
+        },
+        {
+          "url": "./balancing-cart/concept.png",
+          "caption": "Belt-drive layout concept with shared driven axle and free-rolling front wheels."
+        },
+        {
+          "url": "./balancing-cart/early-cad.png",
+          "caption": "Early direct-drive CAD concept and motor mount."
+        },
+        {
+          "url": "./balancing-cart/wheel-sizing.png",
+          "caption": "Analytical wheel-diameter trade-off at 216 rpm usable speed."
+        },
+        {
+          "url": "./balancing-cart/motion-a-velocity.png",
+          "caption": "Cart velocity from Likhit’s SOLIDWORKS Motion study of the 90 mm wheel case."
+        },
+        {
+          "url": "./balancing-cart/motion-a-acceleration.png",
+          "caption": "SOLIDWORKS acceleration screenshot for comparison with the 0.817 m/s² ideal tipping limit."
+        },
+        {
+          "url": "./balancing-cart/motion-a-reactions.png",
+          "caption": "Bar support reactions during acceleration, braking, and reversal."
+        },
+        {
+          "url": "./balancing-cart/predicted-edge-loads.png",
+          "caption": "Calculated edge-load predictions for the two wheel sizes."
+        }
+      ],
+      "resources": [
+        {
+          "url": "./balancing-cart/SUNHO_CODENEW2.ino",
+          "label": "Arduino Uno sketch",
+          "description": "Supplied controller source and changeable one-way travel setting."
+        },
+        {
+          "url": "./balancing-cart/cart-firmware-iterations.zip",
+          "label": "Firmware iterations",
+          "description": "Main sketch plus the earlier control drafts."
+        },
+        {
+          "url": "./balancing-cart/cart-cad.zip",
+          "label": "CAD and printable parts",
+          "description": "Two simulation geometry sets, both mechanical concepts, individual parts, and printable STL files."
+        },
+        {
+          "url": "./balancing-cart/motion-study-evidence.zip",
+          "label": "Motion analysis files and graphs",
+          "description": "Likhit’s SOLIDWORKS assembly and result screenshots, plus the analytical plots and original motor-profile tables."
+        }
+      ],
+      "sample": false
+    },
+    {
       "id": "motion-study",
       "title": "Mapping across ground & air.",
       "category": "Robotics · SLAM · Sensor fusion",
